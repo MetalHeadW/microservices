@@ -1,5 +1,6 @@
 package com.metal.microservices.service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import com.metal.microservices.converter.PessoaConverter;
+import com.metal.microservices.dto.PessoaDto;
 import com.metal.microservices.entities.Pessoa;
 import com.metal.microservices.repository.PessoaRepository;
 
@@ -16,14 +19,18 @@ public class PessoaService {
     @Autowired
     PessoaRepository repository;
 
+    @Autowired
+    PessoaConverter converter;
+
     public ResponseEntity<String> cadastrar(Pessoa pessoa) {
         repository.save(pessoa);
         return new ResponseEntity<>("Cadastrado com sucesso", HttpStatus.OK);
     }
 
-    public ResponseEntity<List<Pessoa>> listar() {
-        List<Pessoa> pessoas = repository.findAll();
-        return new ResponseEntity<>(pessoas, HttpStatus.OK);
+    public ResponseEntity<List<PessoaDto>> listar() {
+        List<Pessoa> pessoas = new ArrayList<>();
+        pessoas = repository.findAll();
+        return new ResponseEntity<>(converter.toListDto(pessoas), HttpStatus.OK);
     }
 
     public ResponseEntity<String> excluir(int id) {

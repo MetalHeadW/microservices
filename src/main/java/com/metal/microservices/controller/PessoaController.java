@@ -1,6 +1,5 @@
 package com.metal.microservices.controller;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import com.metal.microservices.service.PessoaService;
+import com.metal.microservices.dto.PessoaDto;
 import com.metal.microservices.entities.Pessoa;
 
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,7 +32,7 @@ public class PessoaController {
     }
 
     @GetMapping("/todos")
-    public ResponseEntity<List<Pessoa>> listarPessoas() {
+    public ResponseEntity<List<PessoaDto>> listarPessoas() {
         return service.listar();
     }
 
